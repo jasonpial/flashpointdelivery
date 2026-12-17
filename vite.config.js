@@ -5,9 +5,10 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: true,
     watch: {
-      // Use polling instead of native fs.watch to avoid EBUSY errors
-      // caused by OneDrive/cloud sync locking files during sync
       usePolling: true,
       interval: 1000
     }

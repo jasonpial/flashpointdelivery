@@ -9,7 +9,13 @@ VITE_SUPABASE_URL=https://your-supabase-project-id.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.your-anon-key-here
 SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key-here
 
-# 2. PAYMENTS & MONEY TRANSACTIONS (MTN Mobile Money, Airtel Money, Visa/Mastercard)
+# 2. PAYMENTS & MONEY TRANSACTIONS (Relworx Uganda, Flutterwave, Paystack)
+# Relworx Payments API (MTN Mobile Money, Airtel Money, ATM Cards)
+# Obtain from Relworx Dashboard (https://payments.relworx.com)
+VITE_RELWORX_API_KEY=rlx_live_xxxxxxxxxxxxxxxxxxxxxxxx
+RELWORX_API_KEY=rlx_live_xxxxxxxxxxxxxxxxxxxxxxxx
+RELWORX_BASE_URL=https://payments.relworx.com/api
+
 # Obtain from Flutterwave Dashboard (https://dashboard.flutterwave.com)
 VITE_FLUTTERWAVE_PUBLIC_KEY=FLWPUBK-xxxxxxxxxxxxxxxxxxxxxxxx-X
 FLUTTERWAVE_SECRET_KEY=FLWSECK-xxxxxxxxxxxxxxxxxxxxxxxx-X
