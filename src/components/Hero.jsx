@@ -87,13 +87,13 @@ export default function Hero({
             style={styles.entryCard}
           >
             <div style={styles.entryIconBox} className="entry-icon-box">
-              <ShoppingBag size={20} color="#000000" />
+              <ShoppingBag size={20} color="#FDBE0F" />
             </div>
             <div style={styles.entryTextCol}>
               <h4 style={styles.entryCardTitle} className="entry-card-title">Market Place</h4>
               <p style={styles.entryCardDesc} className="entry-card-desc">Shop verified Ugandan businesses and book deliveries.</p>
             </div>
-            <ArrowRight size={16} color="var(--accent)" style={styles.entryArrow} className="entry-arrow" />
+            <ArrowRight size={16} color="#000000" style={styles.entryArrow} className="entry-arrow" />
           </div>
 
           <div
@@ -102,13 +102,13 @@ export default function Hero({
             style={styles.entryCard}
           >
             <div style={styles.entryIconBox} className="entry-icon-box">
-              <Store size={20} color="#000000" />
+              <Store size={20} color="#FDBE0F" />
             </div>
             <div style={styles.entryTextCol}>
               <h4 style={styles.entryCardTitle} className="entry-card-title">Become a Seller</h4>
               <p style={styles.entryCardDesc} className="entry-card-desc">Register your merchant shop and list custom cargo items.</p>
             </div>
-            <ArrowRight size={16} color="var(--accent)" style={styles.entryArrow} className="entry-arrow" />
+            <ArrowRight size={16} color="#000000" style={styles.entryArrow} className="entry-arrow" />
           </div>
         </div>
       </section>
@@ -475,8 +475,8 @@ const styles = {
     gap: '8px'
   },
   entrySection: {
-    padding: '30px 0 10px 0',
-    backgroundColor: 'var(--bg-primary)'
+    padding: '30px 0 30px 0',
+    backgroundColor: '#000000'
   },
   entryGrid: {
     display: 'grid',
@@ -491,17 +491,19 @@ const styles = {
     padding: '20px',
     position: 'relative',
     transition: 'all 0.3s ease',
-    backgroundColor: 'var(--bg-secondary)'
+    backgroundColor: '#FDBE0F',
+    borderRadius: '12px',
+    boxShadow: '0 4px 16px rgba(0,0,0,0.2)'
   },
   entryIconBox: {
     width: '40px',
     height: '40px',
     borderRadius: '8px',
-    backgroundColor: '#facc15',
+    backgroundColor: '#000000',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    flexShrink: 0
+    flexShrink: '0'
   },
   entryTextCol: {
     display: 'flex',
@@ -510,18 +512,20 @@ const styles = {
   },
   entryCardTitle: {
     fontSize: '16px',
-    fontWeight: '800',
-    color: 'var(--text-primary)'
+    fontWeight: '900',
+    color: '#000000'
   },
   entryCardDesc: {
     fontSize: '12px',
-    color: 'var(--text-secondary)',
+    fontWeight: '700',
+    color: '#18181b',
     marginTop: '2px',
     lineHeight: '1.4'
   },
   entryArrow: {
     marginLeft: 'auto',
-    flexShrink: 0
+    flexShrink: 0,
+    color: '#000000'
   },
   popularSection: {
     padding: '60px 0 80px 0',

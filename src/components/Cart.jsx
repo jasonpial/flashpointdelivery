@@ -1,28 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ShoppingBag, Trash2, Plus, Minus, ShieldCheck, ArrowLeft } from 'lucide-react';
-import { paymentService } from '../services/paymentService';
+import CheckoutModal from './CheckoutModal';
 
 export default function Cart({ 
   cart, onUpdateQty, onRemove, onClear, onCheckout, onContinueShopping 
 }) {
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
   const handleCheckoutClick = () => {
-    paymentService.processPayment(
-      {
-        amount: totalPrice,
-        customerName: 'Valued Client',
-        title: `Flashpoint Cart Manifest (${totalItems} items)`
-      },
-      (paymentResult) => {
-        alert(`Payment Confirmed! Reference: ${paymentResult.tx_ref || paymentResult.transaction_id}. Proceeding to cargo booking.`);
-        onCheckout();
-      },
-      () => {
-        onCheckout();
-      }
-    );
+    setIsCheckoutOpen(true);
+  };
+
+  const handlePaymentSuccess = (paymentResult) => {
+    setIsCheckoutOpen(false);
+    onCheckout();
   };
 
   if (cart.length === 0) {
@@ -160,6 +153,14 @@ export default function Cart({
         </div>
 
       </div>
+
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        amount={totalPrice}
+        title={`Flashpoint Cart Manifest (${totalItems} items)`}
+        onSuccess={handlePaymentSuccess}
+      />
     </div>
   );
 }

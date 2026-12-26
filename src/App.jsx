@@ -8,6 +8,7 @@ import Marketplace from './components/Marketplace';
 import ShopRegistry from './components/ShopRegistry';
 import PortalSelect from './components/PortalSelect';
 import Cart from './components/Cart';
+import RelworxBusinessSettings from './components/RelworxBusinessSettings';
 import { dbService } from './services/dbService';
 import { 
   MOCK_ORDERS, 
@@ -339,6 +340,11 @@ export default function App() {
           />
         )}
 
+        {/* Tab: Relworx Business Account Settings */}
+        {activeTab === 'relworx_settings' && (
+          <RelworxBusinessSettings />
+        )}
+
         {/* Tab 3: Delivery Booking Form */}
         {activeTab === 'book' && (
           <OrderForm 
@@ -450,10 +456,10 @@ export default function App() {
 
 const styles = {
   footer: {
-    backgroundColor: 'var(--bg-secondary)',
-    borderTop: '1px solid var(--border)',
+    backgroundColor: '#FDBE0F',
+    borderTop: '1px solid #d97706',
     padding: '60px 0 0 0',
-    color: 'var(--text-secondary)'
+    color: '#18181b'
   },
   footerGrid: {
     display: 'grid',
@@ -478,12 +484,14 @@ const styles = {
   footerBrandTitle: {
     fontSize: '20px',
     fontWeight: '800',
-    letterSpacing: '0.05em'
+    letterSpacing: '0.05em',
+    color: '#09090b'
   },
   footerDesc: {
     fontSize: '13px',
     lineHeight: '1.6',
-    maxWidth: '380px'
+    maxWidth: '380px',
+    color: '#27272a'
   },
   footerInfoCol: {
     display: 'flex',
@@ -493,9 +501,9 @@ const styles = {
   footerTitle: {
     fontSize: '12px',
     fontWeight: '800',
-    color: 'var(--text-primary)',
+    color: '#09090b',
     letterSpacing: '1px',
-    borderLeft: '2px solid var(--accent)',
+    borderLeft: '2px solid #09090b',
     paddingLeft: '10px'
   },
   footerList: {
@@ -508,7 +516,8 @@ const styles = {
     fontSize: '12px',
     display: 'flex',
     alignItems: 'center',
-    gap: '8px'
+    gap: '8px',
+    color: '#18181b'
   },
   footerContactBox: {
     display: 'flex',
@@ -521,26 +530,27 @@ const styles = {
   contactHeader: {
     fontSize: '9px',
     fontWeight: '800',
-    color: 'var(--text-muted)',
+    color: '#3f3f46',
     letterSpacing: '0.5px'
   },
   contactLink: {
     fontSize: '14px',
     fontWeight: '700',
-    color: 'var(--text-primary)',
+    color: '#09090b',
     textDecoration: 'none',
     marginTop: '2px'
   },
   bottomBar: {
-    borderTop: '1px solid var(--border)',
+    borderTop: '1px solid #d97706',
     padding: '24px 0',
-    backgroundColor: 'var(--bg-primary)'
+    backgroundColor: '#000000'
   },
   bottomContainer: {
     display: 'flex',
     justifyContent: 'space-between',
     fontSize: '11px',
-    color: 'var(--text-muted)',
+    color: '#ffffff',
+    fontWeight: '600',
     '@media (max-width: 600px)': {
       flexDirection: 'column',
       gap: '12px',
@@ -552,11 +562,9 @@ const styles = {
     gap: '12px'
   },
   legalLink: {
-    color: 'var(--text-muted)',
-    transition: 'all 0.2s ease',
-    ':hover': {
-      color: 'var(--accent)'
-    }
+    color: '#ffffff',
+    fontWeight: '600',
+    transition: 'all 0.2s ease'
   }
 };
 

@@ -80,6 +80,14 @@ export default function Navbar({
     
     const mapped = mapping[role] || { id: 'client_portal', label: 'DASHBOARD' };
     
+    if (['admin', 'super_admin', 'ceo', 'finance', 'finance_manager'].includes(role)) {
+      return [
+        { id: mapped.id, label: mapped.label },
+        { id: 'relworx_settings', label: 'RELWORX ACCOUNT' },
+        ...baseItems
+      ];
+    }
+    
     return [
       { id: mapped.id, label: mapped.label },
       ...baseItems
@@ -323,8 +331,8 @@ export default function Navbar({
 
 const styles = {
   header: {
-    backgroundColor: '#ffffff',
-    borderBottom: '1px solid var(--border)',
+    backgroundColor: '#000000',
+    borderBottom: '1px solid #27272a',
     position: 'sticky',
     top: 0,
     zIndex: 100,
@@ -373,12 +381,12 @@ const styles = {
     fontWeight: '900',
     letterSpacing: '0.05em',
     lineHeight: '1.0',
-    color: 'var(--text-primary)'
+    color: '#ffffff'
   },
   subTitle: {
     fontSize: '7.5px',
     fontWeight: '800',
-    color: 'var(--text-secondary)',
+    color: '#facc15',
     letterSpacing: '0.15em',
     marginTop: '2px'
   },
@@ -392,18 +400,19 @@ const styles = {
   navLink: {
     background: 'none',
     border: 'none',
-    color: '#3f3f46',
+    color: '#e4e4e7',
     padding: '6px 10px',
     fontSize: '11px',
-    fontWeight: '700',
+    fontWeight: '800',
     letterSpacing: '0.5px',
     cursor: 'pointer',
     borderRadius: '4px',
     transition: 'all 0.2s ease'
   },
   activeNavLink: {
-    color: 'var(--accent)',
-    fontWeight: '800'
+    color: '#facc15',
+    fontWeight: '900',
+    backgroundColor: 'rgba(250, 204, 21, 0.15)'
   },
   rightControls: {
     display: 'flex',

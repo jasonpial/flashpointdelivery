@@ -5,10 +5,12 @@ import {
 } from 'lucide-react';
 import { ITEM_CATEGORIES, UGANDA_LOCATIONS, CARRIER_MODES, calculateDeliveryPrice } from '../deliveryData';
 import DeliveryRiderImg from '../assets/delivery_rider.png';
+import CheckoutModal from './CheckoutModal';
 
 export default function OrderForm({ user, onAddOrder, onOpenAuth, onNavigateToDashboard, initialCargoCart, onClearCargoCart }) {
   const [selectedItems, setSelectedItems] = useState([]);
   const [customItemName, setCustomItemName] = useState('');
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   
   // Category tabs state
   const [activeCategory, setActiveCategory] = useState(ITEM_CATEGORIES[0].id);
@@ -133,7 +135,13 @@ export default function OrderForm({ user, onAddOrder, onOpenAuth, onNavigateToDa
       return;
     }
 
-    // Complete Booking
+    // Open Relworx checkout modal
+    setIsCheckoutOpen(true);
+  };
+
+  const handlePaymentSuccess = (paymentResult) => {
+    setIsCheckoutOpen(false);
+
     const finalPickup = pickupMode === 'terminal'
       ? { name: "Flashpoint Terminal (Nakasero Road)", baseRate: 4000 }
       : pickupLocation;
@@ -150,13 +158,14 @@ export default function OrderForm({ user, onAddOrder, onOpenAuth, onNavigateToDa
       carrierMode,
       status: 'pending',
       pricing,
+      payment: paymentResult,
       handler: {
         name: 'Agent Assigned - Pending Clearance',
         clearance: 'Standard Security Clearance',
         avatarColor: '#facc15'
       },
       chat: [
-        { sender: 'handler', text: 'System Check: Your security carrier booking has been received. A vetted handler is currently checking cargo clearances.', time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
+        { sender: 'handler', text: `System Check: Payment confirmed via Relworx (${paymentResult.method?.toUpperCase() || 'MoMo/Card'}). Reference: ${paymentResult.reference}. Vetted handler assigned.`, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
       ]
     };
 
@@ -571,6 +580,14 @@ export default function OrderForm({ user, onAddOrder, onOpenAuth, onNavigateToDa
         </div>
 
       </div>
+
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        amount={pricing.total}
+        title="Flashpoint Secure Carrier Booking"
+        onSuccess={handlePaymentSuccess}
+      />
     </div>
   );
 }
