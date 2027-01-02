@@ -9,6 +9,9 @@ import ShopRegistry from './components/ShopRegistry';
 import PortalSelect from './components/PortalSelect';
 import Cart from './components/Cart';
 import RelworxBusinessSettings from './components/RelworxBusinessSettings';
+import ServicesPage from './components/ServicesPage';
+import AboutPage from './components/AboutPage';
+import ContactPage from './components/ContactPage';
 import { dbService } from './services/dbService';
 import { 
   MOCK_ORDERS, 
@@ -40,6 +43,11 @@ export default function App() {
   
   // Broadcast ribbon dismissal
   const [dismissedAlertId, setDismissedAlertId] = useState(null);
+
+  // Scroll to top whenever the active page changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeTab]);
 
   // Fetch initial data from database service
   useEffect(() => {
@@ -295,6 +303,31 @@ export default function App() {
           />
         )}
 
+        {/* Standalone Services Page */}
+        {activeTab === 'services' && (
+          <ServicesPage
+            onBookClick={() => setActiveTab('book')}
+            onNavigateToMarketplace={() => setActiveTab('marketplace')}
+            onNavigateToContact={() => setActiveTab('contact')}
+          />
+        )}
+
+        {/* Standalone About Us Page */}
+        {activeTab === 'about' && (
+          <AboutPage
+            onBookClick={() => setActiveTab('book')}
+            onNavigateToServices={() => setActiveTab('services')}
+            onNavigateToContact={() => setActiveTab('contact')}
+          />
+        )}
+
+        {/* Standalone Contact Us Page */}
+        {activeTab === 'contact' && (
+          <ContactPage
+            onBookClick={() => setActiveTab('book')}
+          />
+        )}
+
         {/* Tab: Portal Selection */}
         {activeTab === 'portal_select' && (
           <PortalSelect 
@@ -456,20 +489,16 @@ export default function App() {
 
 const styles = {
   footer: {
-    backgroundColor: '#FDBE0F',
-    borderTop: '1px solid #d97706',
+    backgroundColor: '#000000',
+    borderTop: '1px solid #27272a',
     padding: '60px 0 0 0',
-    color: '#18181b'
+    color: '#f4f4f5'
   },
   footerGrid: {
     display: 'grid',
     gridTemplateColumns: '1.5fr 1fr 1fr',
     gap: '40px',
-    paddingBottom: '40px',
-    '@media (max-width: 900px)': {
-      gridTemplateColumns: '1fr',
-      gap: '30px'
-    }
+    paddingBottom: '40px'
   },
   footerBrand: {
     display: 'flex',
@@ -485,13 +514,13 @@ const styles = {
     fontSize: '20px',
     fontWeight: '800',
     letterSpacing: '0.05em',
-    color: '#09090b'
+    color: '#ffffff'
   },
   footerDesc: {
     fontSize: '13px',
     lineHeight: '1.6',
     maxWidth: '380px',
-    color: '#27272a'
+    color: '#a1a1aa'
   },
   footerInfoCol: {
     display: 'flex',
@@ -501,9 +530,9 @@ const styles = {
   footerTitle: {
     fontSize: '12px',
     fontWeight: '800',
-    color: '#09090b',
+    color: '#ffffff',
     letterSpacing: '1px',
-    borderLeft: '2px solid #09090b',
+    borderLeft: '2px solid var(--accent)',
     paddingLeft: '10px'
   },
   footerList: {
@@ -517,7 +546,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
-    color: '#18181b'
+    color: '#d4d4d8'
   },
   footerContactBox: {
     display: 'flex',
@@ -530,18 +559,18 @@ const styles = {
   contactHeader: {
     fontSize: '9px',
     fontWeight: '800',
-    color: '#3f3f46',
+    color: '#a1a1aa',
     letterSpacing: '0.5px'
   },
   contactLink: {
     fontSize: '14px',
     fontWeight: '700',
-    color: '#09090b',
+    color: '#ffffff',
     textDecoration: 'none',
     marginTop: '2px'
   },
   bottomBar: {
-    borderTop: '1px solid #d97706',
+    borderTop: '1px solid #27272a',
     padding: '24px 0',
     backgroundColor: '#000000'
   },
@@ -550,12 +579,7 @@ const styles = {
     justifyContent: 'space-between',
     fontSize: '11px',
     color: '#ffffff',
-    fontWeight: '600',
-    '@media (max-width: 600px)': {
-      flexDirection: 'column',
-      gap: '12px',
-      alignItems: 'center'
-    }
+    fontWeight: '600'
   },
   legalLinks: {
     display: 'flex',

@@ -5,7 +5,7 @@ import {
   Activity, Navigation, DollarSign, Compass, Layers, PieChart, AlertOctagon, HelpCircle, BarChart2
 } from 'lucide-react';
 import Logo from '../assets/logo.svg';
-import DeliveryRiderImg from '../assets/delivery_rider.png';
+import DeliveryRiderImg from '../assets/images/fp_delivery_rider_1798889193039.jpg';
 
 export default function PortalSelect({ 
   setActiveTab, user, onOpenAuth, onLogout,

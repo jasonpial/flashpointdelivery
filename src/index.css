@@ -53,6 +53,46 @@
   border-color: #27272a !important;
 }
 
+/* Black & Yellow Elevated Content Blocks (Services, About Us, Contact Us) */
+.fp-dark-card,
+[data-theme="dark"] .fp-dark-card {
+  background: linear-gradient(145deg, rgba(15, 15, 18, 0.94) 0%, rgba(9, 9, 11, 0.96) 70%, rgba(250, 204, 21, 0.16) 100%) !important;
+  border: 1px solid rgba(250, 204, 21, 0.34) !important;
+  border-top: 3px solid #facc15 !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(250, 204, 21, 0.22) !important;
+  backdrop-filter: blur(10px);
+  color: #f4f4f5;
+}
+
+.fp-dark-card:hover {
+  border-color: rgba(250, 204, 21, 0.6) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.56), 0 0 24px rgba(250, 204, 21, 0.14) !important;
+}
+
+.fp-dark-card .form-label {
+  color: #facc15;
+}
+
+.fp-dark-card .form-input {
+  background-color: rgba(9, 9, 11, 0.88);
+  border-color: rgba(250, 204, 21, 0.28);
+  color: #ffffff;
+}
+
+.fp-dark-card .form-input::placeholder {
+  color: #a1a1aa;
+}
+
+.fp-dark-card .form-input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22);
+}
+
+.fp-dark-card select.form-input option {
+  background-color: #111114;
+  color: #ffffff;
+}
+
 
 * {
   box-sizing: border-box;

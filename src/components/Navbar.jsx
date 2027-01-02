@@ -98,30 +98,13 @@ export default function Navbar({
     if (item.subNode) {
       return activeTab === item.id && activeSubNode === item.subNode;
     }
-    if (item.id === 'about') {
-      return activeTab === 'portal_select' && portalPanel === 'about';
-    }
-    if (item.id === 'contact') {
-      return activeTab === 'portal_select' && portalPanel === 'contact';
-    }
-    if (item.id === 'services' || item.id === 'track') {
+    if (item.id === 'track') {
       return false;
     }
     return activeTab === item.id;
   };
 
   const handleNavClick = (item) => {
-    if (item.id === 'services') {
-      setActiveTab('home');
-      setTimeout(() => {
-        const popularSection = document.getElementById('popular-goods');
-        if (popularSection) {
-          popularSection.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
-      return;
-    }
-    
     if (item.id === 'track') {
       setActiveTab('home');
       setTimeout(() => {
@@ -130,18 +113,6 @@ export default function Navbar({
           searchInput.scrollIntoView({ behavior: 'smooth' });
         }
       }, 100);
-      return;
-    }
-    
-    if (item.id === 'about') {
-      setActiveTab('portal_select');
-      setPortalPanel('about');
-      return;
-    }
-    
-    if (item.id === 'contact') {
-      setActiveTab('portal_select');
-      setPortalPanel('contact');
       return;
     }
 
@@ -192,7 +163,9 @@ export default function Navbar({
             {/* Dropdown anchored directly below the toggle button */}
             {isMobileMenuOpen && (
               <div style={styles.mobileMenuDropdown} className="mobile-menu-dropdown fade-in">
-                {getNavItems().map((item, index) => (
+                {getNavItems().map((item, index) => {
+                  const isYellowLink = ['services', 'about', 'contact'].includes(item.id);
+                  return (
                   <button
                     key={index}
                     onClick={() => {
@@ -201,13 +174,15 @@ export default function Navbar({
                     }}
                     style={{
                       ...styles.mobileNavLink,
-                      ...(isActive(item) ? styles.activeMobileNavLink : {})
+                      ...(isActive(item) ? styles.activeMobileNavLink : {}),
+                      ...(isYellowLink ? { color: '#facc15', backgroundColor: 'transparent' } : {})
                     }}
-                    className="mobile-nav-link-btn"
+                    className={`mobile-nav-link-btn${isYellowLink ? ' nav-link-btn-yellow' : ''}`}
                   >
                     {item.label}
                   </button>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -216,18 +191,23 @@ export default function Navbar({
 
         {/* 2. Persistent Nav Links (Center — hidden on mobile) */}
         <nav style={styles.navigation} className="nav-links-row">
-          {getNavItems().map((item, index) => (
+          {getNavItems().map((item, index) => {
+            const isYellowLink = ['services', 'about', 'contact'].includes(item.id);
+            return (
             <button
               key={index}
               onClick={() => handleNavClick(item)}
               style={{
                 ...styles.navLink,
-                ...(isActive(item) ? styles.activeNavLink : {})
+                ...(isActive(item) ? styles.activeNavLink : {}),
+                ...(isYellowLink ? { color: '#facc15', backgroundColor: 'transparent' } : {})
               }}
+              className={`nav-link-btn${isYellowLink ? ' nav-link-btn-yellow' : ''}`}
             >
               {item.label}
             </button>
-          ))}
+            );
+          })}
         </nav>
 
         {/* 3. Right Controls: Track input, Cart, Auth */}
@@ -249,8 +229,8 @@ export default function Navbar({
             onClick={toggleTheme} 
             style={{
               ...styles.iconBtn,
-              backgroundColor: theme === 'dark' ? 'rgba(250, 204, 21, 0.15)' : '#f4f4f5',
-              borderColor: theme === 'dark' ? 'var(--accent)' : 'transparent',
+              backgroundColor: '#facc15',
+              borderColor: theme === 'dark' ? '#eab308' : 'transparent',
               borderStyle: 'solid',
               borderWidth: '1px'
             }} 
@@ -258,9 +238,9 @@ export default function Navbar({
             title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
           >
             {theme === 'dark' ? (
-              <Sun size={15} color="var(--accent)" />
+              <Sun size={15} color="#000000" />
             ) : (
-              <Moon size={15} color="var(--text-primary)" />
+              <Moon size={15} color="#000000" />
             )}
           </button>
 
@@ -270,15 +250,15 @@ export default function Navbar({
             style={{
               ...styles.iconBtn,
               position: 'relative',
-              backgroundColor: activeTab === 'cart' ? 'rgba(250, 204, 21, 0.15)' : '#f4f4f5',
-              borderColor: activeTab === 'cart' ? 'var(--accent)' : 'transparent',
+              backgroundColor: '#facc15',
+              borderColor: activeTab === 'cart' ? '#eab308' : 'transparent',
               borderStyle: 'solid',
               borderWidth: '1px'
             }}
             className="cart-toggle-btn"
             title="View Shopping Cart"
           >
-            <ShoppingBag size={15} color={activeTab === 'cart' ? 'var(--accent)' : 'var(--text-primary)'} />
+            <ShoppingBag size={15} color="#000000" />
             {(cart ? cart.reduce((sum, item) => sum + item.qty, 0) : 0) > 0 && (
               <span style={styles.cartBadge} className="cart-badge">
                 {cart.reduce((sum, item) => sum + item.qty, 0)}
@@ -398,7 +378,7 @@ const styles = {
     justifyContent: 'center'
   },
   navLink: {
-    background: 'none',
+    backgroundColor: 'transparent',
     border: 'none',
     color: '#e4e4e7',
     padding: '6px 10px',
@@ -412,7 +392,7 @@ const styles = {
   activeNavLink: {
     color: '#facc15',
     fontWeight: '900',
-    backgroundColor: 'rgba(250, 204, 21, 0.15)'
+    backgroundColor: 'transparent'
   },
   rightControls: {
     display: 'flex',
@@ -446,23 +426,21 @@ const styles = {
     fontSize: '11px',
     outline: 'none',
     color: 'var(--text-primary)',
-    transition: 'all 0.3s ease',
-    ':focus': {
-      borderColor: 'var(--accent)',
-      backgroundColor: '#ffffff'
-    }
+    transition: 'all 0.3s ease'
   },
   iconBtn: {
     width: '28px',
     height: '28px',
     borderRadius: '50%',
-    backgroundColor: '#f4f4f5',
-    border: 'none',
+    backgroundColor: '#facc15',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'transparent',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     cursor: 'pointer',
-    color: 'var(--text-primary)',
+    color: '#000000',
     transition: 'all 0.2s ease'
   },
   userProfileWrapper: {
@@ -522,8 +500,8 @@ const styles = {
     position: 'absolute',
     top: '-4px',
     right: '-4px',
-    backgroundColor: 'var(--accent)',
-    color: '#000000',
+    backgroundColor: '#000000',
+    color: '#facc15',
     fontSize: '9px',
     fontWeight: '800',
     borderRadius: '50%',
@@ -532,6 +510,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
+    border: '1px solid #facc15',
     boxShadow: 'var(--shadow-sm)'
   },
   menuToggleBtn: {
@@ -591,6 +570,29 @@ if (typeof document !== 'undefined') {
   const styleSheet = document.createElement("style");
   styleSheet.type = "text/css";
   styleSheet.innerText = `
+    .nav-link-btn,
+    .nav-link-btn:hover,
+    .nav-link-btn:focus,
+    .nav-link-btn:focus-visible,
+    .nav-link-btn:active {
+      background: transparent !important;
+      background-color: transparent !important;
+      outline: none !important;
+      box-shadow: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+    }
+    .nav-link-btn-yellow,
+    .nav-link-btn-yellow:hover,
+    .nav-link-btn-yellow:focus,
+    .nav-link-btn-yellow:focus-visible,
+    .nav-link-btn-yellow:active {
+      color: #facc15 !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      outline: none !important;
+      box-shadow: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+    }
     @media (max-width: 768px) {
       /* Hide desktop nav links and moon toggle */
       .theme-toggle-btn { display: none !important; }

@@ -4,7 +4,7 @@ import {
   Plus, Minus, Trash2, MapPin, Navigation, Info, ShieldCheck, Shield, ChevronRight
 } from 'lucide-react';
 import { ITEM_CATEGORIES, UGANDA_LOCATIONS, CARRIER_MODES, calculateDeliveryPrice } from '../deliveryData';
-import DeliveryRiderImg from '../assets/delivery_rider.png';
+import DeliveryRiderImg from '../assets/images/fp_delivery_rider_1798889193039.jpg';
 import CheckoutModal from './CheckoutModal';
 
 export default function OrderForm({ user, onAddOrder, onOpenAuth, onNavigateToDashboard, initialCargoCart, onClearCargoCart }) {
